@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ── Thin scrollbar for sidebar ──────────────────────────────────────────── */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f46 transparent;
+}
+.scrollbar-thin::-webkit-scrollbar        { width: 4px; }
+.scrollbar-thin::-webkit-scrollbar-track  { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb  { background-color: #3f3f46; border-radius: 4px; }
+
+/* ── Canvas layer names (for DevTools legibility) ───────────────────────── */
+.canvas-root { }
+.layer-background { }
+.layer-transform  { }
+.layer-architecture { }
+.layer-overlay    { }
+.layer-selection  { }
+.layer-guide      { }
+
+/* ── Toast slide-in animation ───────────────────────────────────────────── */
+@keyframes slideInFromRight {
+  from { opacity: 0; transform: translateX(1rem); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-in {
+  animation-fill-mode: both;
+}
+
+.slide-in-from-right-4 {
+  animation-name: slideInFromRight;
+}
+
+.duration-200 {
+  animation-duration: 200ms;
+}
+
+/* ── Viewer: suppress the canvas grid that lives inside CadEditorCanvas ──────
+   The viewer renders its own static grid on the outer container so the grid
+   never moves during pan/zoom. This rule removes the grid that CadEditorCanvas
+   adds to its own containerRef when the viewer wraps it.                       */
+.viewer-canvas-no-grid [data-tool] {
+  background-image: none !important;
+}
+
+/* ── Hide scrollbar while keeping scroll (used in plot pan chip row) ─────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
