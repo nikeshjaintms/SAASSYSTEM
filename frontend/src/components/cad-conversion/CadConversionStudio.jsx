@@ -111,8 +111,8 @@ export default function CadConversionStudio({ projectId }) {
   // ── Sidebar content (shared between drawer + desktop panel) ────────────────
   const sidebarContent = (
     <>
-      <div className="p-4 border-b border-zinc-800">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Upload CAD</h2>
+      <div className="p-4 border-b border-[#ABD2FA]/50">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">Upload CAD</h2>
         <UploadPanel
           projectId={projectId}
           onUploadStart={() => { addLog('Upload initiated', 'info'); loadConversions(); }}
@@ -144,14 +144,14 @@ export default function CadConversionStudio({ projectId }) {
       {/* ── Top Navbar ──────────────────────────────────────────────────────── */}
       <header className="h-14 border-b border-[#ABD2FA]/50 bg-[#FDF6ED]/80 backdrop-blur-md flex items-center justify-between px-6 shrink-0 z-50 shadow-lg relative">
         <div className="flex items-center gap-3">
-          <Link href="/cad-conversion" className="text-zinc-400 hover:text-[#1a1d24] transition-colors">
+          <Link href="/cad-conversion" className="text-gray-500 hover:text-[#0066cc] transition-colors">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
               <polyline points="9 22 9 12 15 12 15 22"/>
             </svg>
           </Link>
-          <div className="w-px h-5 bg-zinc-800"/>
-          <h1 className="text-sm font-semibold text-zinc-100 uppercase tracking-widest truncate max-w-[180px] sm:max-w-xs">
+          <div className="w-px h-5 bg-[#ABD2FA]/50"/>
+          <h1 className="text-sm font-semibold text-[#1a1d24] uppercase tracking-widest truncate max-w-[180px] sm:max-w-xs">
             {project ? project.name : 'CAD CONVERSION'}
           </h1>
         </div>
@@ -165,7 +165,7 @@ export default function CadConversionStudio({ projectId }) {
           )}
           {/* Hamburger — visible on mobile/tablet only */}
           <button
-            className="xl:hidden text-zinc-400 hover:text-[#1a1d24] p-1 rounded"
+            className="xl:hidden text-gray-500 hover:text-[#0066cc] p-1 rounded"
             onClick={() => setSidebarOpen(v => !v)}
             aria-label="Toggle sidebar"
           >
@@ -211,7 +211,7 @@ export default function CadConversionStudio({ projectId }) {
 
           {/* Mobile close button */}
           <button
-            className="xl:hidden absolute top-2 right-2 text-zinc-400 hover:text-[#1a1d24] p-1 rounded"
+            className="xl:hidden absolute top-2 right-2 text-gray-500 hover:text-[#0066cc] p-1 rounded"
             onClick={() => setSidebarOpen(false)}
           >
             <X size={18} />
@@ -226,14 +226,14 @@ export default function CadConversionStudio({ projectId }) {
           {sidebarCollapsed && (
             <div className="hidden xl:flex flex-col items-center gap-4 pt-4">
               <button
-                className="text-zinc-400 hover:text-[#1a1d24] p-2 rounded hover:bg-zinc-800"
+                className="text-gray-500 hover:text-[#0066cc] p-2 rounded hover:bg-[#ABD2FA]/20"
                 title="Uploads & Queue"
                 onClick={() => setSidebarCollapsed(false)}
               >
                 <UploadCloud size={18} />
               </button>
               <button
-                className="text-zinc-400 hover:text-[#1a1d24] p-2 rounded hover:bg-zinc-800"
+                className="text-gray-500 hover:text-[#0066cc] p-2 rounded hover:bg-[#ABD2FA]/20"
                 title="Conversions"
                 onClick={() => setSidebarCollapsed(false)}
               >
@@ -258,7 +258,7 @@ export default function CadConversionStudio({ projectId }) {
                 className={`flex-1 flex items-center justify-center gap-1.5 py-3 text-xs font-bold uppercase tracking-wider transition-all duration-300
                   ${activeTab === tab.id
                     ? 'text-[#0066cc] border-b-2 border-[#ABD2FA] bg-white/30 shadow-[inset_0_-2px_10px_rgba(0,200,255,0.1)]'
-                    : 'text-gray-600 hover:text-[#1a1d24] hover:bg-white/5'}`}
+                    : 'text-gray-600 hover:text-[#0066cc] hover:bg-black/5'}`}
               >
                 {tab.icon}
                 {tab.label}

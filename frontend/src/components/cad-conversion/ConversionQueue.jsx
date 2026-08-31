@@ -87,16 +87,16 @@ export default function ConversionQueue({ conversions, selectedId, onSelect, onD
   return (
     <div className="flex flex-col">
       <input type="file" ref={fileInputRef} className="hidden" accept=".dwg,.dxf" onChange={handleFileChange} />
-      <div className="px-4 py-3 border-b border-white/10 sticky top-0 bg-[#0f111a]/90 backdrop-blur z-10">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-[#8ba0b8]">Recent Conversions</h2>
+      <div className="px-4 py-3 border-b border-[#ABD2FA]/30 sticky top-0 bg-[#FDF6ED]/90 backdrop-blur z-10">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500">Recent Conversions</h2>
       </div>
       <div className="flex flex-col">
         {conversions.map((conv) => (
           <div
             key={conv.id}
             onClick={() => onSelect(conv.id)}
-            className={`group relative flex items-start gap-3 p-4 border-b border-white/5 text-left transition-colors cursor-pointer hover:bg-white/5 touch-manipulation
-              ${selectedId === conv.id ? 'bg-[#1d2440]/50 border-l-2 border-l-[#00c8ff] pl-[14px]' : 'border-l-2 border-l-transparent'}`}
+            className={`group relative flex items-start gap-3 p-4 border-b border-[#ABD2FA]/30 text-left transition-colors cursor-pointer hover:bg-black/5 touch-manipulation
+              ${selectedId === conv.id ? 'bg-[#ABD2FA]/20 border-l-2 border-l-[#ABD2FA] pl-[14px]' : 'border-l-2 border-l-transparent'}`}
           >
             <div className="mt-0.5 shrink-0">
               {getStatusIcon(conv.status)}
@@ -108,7 +108,7 @@ export default function ConversionQueue({ conversions, selectedId, onSelect, onD
                     type="text"
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="flex-1 bg-[#0f111a] border border-white/20 rounded px-2 py-1 text-sm text-white outline-none focus:border-[#00c8ff]"
+                    className="flex-1 bg-white border border-[#ABD2FA] rounded px-2 py-1 text-sm text-[#1a1d24] outline-none focus:border-[#0066cc]"
                     autoFocus
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') saveEdit(e, conv.id);
@@ -123,12 +123,12 @@ export default function ConversionQueue({ conversions, selectedId, onSelect, onD
                   </button>
                 </div>
               ) : (
-                <div className="text-sm font-bold text-white truncate" title={conv.originalFileName}>
+                <div className="text-sm font-bold text-[#1a1d24] truncate" title={conv.originalFileName}>
                   {conv.originalFileName}
                 </div>
               )}
-              <div className="text-xs text-[#8ba0b8] mt-1 flex items-center gap-2 font-medium">
-                <span className={conv.isActive ? "text-[#00c8ff] font-bold" : "text-[#8ba0b8]/50"}>
+              <div className="text-xs text-gray-500 mt-1 flex items-center gap-2 font-medium">
+                <span className={conv.isActive ? "text-[#0066cc] font-bold" : "text-gray-400"}>
                   {conv.isActive ? "Active" : "Inactive"}
                 </span>
                 <span>•</span>
@@ -139,33 +139,33 @@ export default function ConversionQueue({ conversions, selectedId, onSelect, onD
             </div>
             {/* Actions overlay — always visible on touch devices, hover-only on desktop */}
             {editingId !== conv.id && (
-              <div className="absolute right-2 top-3 flex items-center gap-0.5 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity bg-[#1d2440]/90 backdrop-blur-sm rounded-lg p-1 shadow-lg border border-white/10">
+              <div className="absolute right-2 top-3 flex items-center gap-0.5 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity bg-white/90 backdrop-blur-sm rounded-lg p-1 shadow-lg border border-[#ABD2FA]/50">
                 {!conv.isActive && conv.status === 'SUCCESS' && (
                   <button
                     onClick={(e) => handleActivateClick(e, conv.id)}
-                    className="text-emerald-400 hover:text-emerald-300 active:text-emerald-300 p-2 sm:p-1.5 rounded hover:bg-white/10 active:bg-white/10 transition-colors touch-manipulation text-[10px] font-bold uppercase tracking-wider"
+                    className="text-emerald-500 hover:text-emerald-600 active:text-emerald-600 p-2 sm:p-1.5 rounded hover:bg-black/5 active:bg-black/10 transition-colors touch-manipulation text-[10px] font-bold uppercase tracking-wider"
                     title="Set as Active Layout"
                   >
                     Activate
                   </button>
                 )}
-                <button
+                  <button
                   onClick={(e) => handleReuploadClick(e, conv.id)}
-                  className="text-[#8ba0b8] hover:text-[#00c8ff] active:text-[#00c8ff] p-2 sm:p-1.5 rounded hover:bg-white/10 active:bg-white/10 transition-colors touch-manipulation"
+                  className="text-gray-500 hover:text-[#0066cc] active:text-[#0066cc] p-2 sm:p-1.5 rounded hover:bg-black/5 active:bg-black/10 transition-colors touch-manipulation"
                   title="Replace File"
                 >
                   <UploadCloud size={15} />
                 </button>
-                <button
+                  <button
                   onClick={(e) => startEdit(e, conv)}
-                  className="text-[#8ba0b8] hover:text-white active:text-white p-2 sm:p-1.5 rounded hover:bg-white/10 active:bg-white/10 transition-colors touch-manipulation"
+                  className="text-gray-500 hover:text-[#1a1d24] active:text-[#1a1d24] p-2 sm:p-1.5 rounded hover:bg-black/5 active:bg-black/10 transition-colors touch-manipulation"
                   title="Rename"
                 >
                   <Edit2 size={15} />
                 </button>
-                <button
+                  <button
                   onClick={(e) => handleDelete(e, conv.id)}
-                  className="text-[#8ba0b8] hover:text-red-400 active:text-red-400 p-2 sm:p-1.5 rounded hover:bg-white/10 active:bg-white/10 transition-colors touch-manipulation"
+                  className="text-gray-500 hover:text-red-500 active:text-red-500 p-2 sm:p-1.5 rounded hover:bg-black/5 active:bg-black/10 transition-colors touch-manipulation"
                   title="Delete"
                 >
                   <Trash2 size={15} />

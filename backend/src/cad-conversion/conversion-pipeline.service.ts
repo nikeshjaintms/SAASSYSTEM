@@ -346,6 +346,9 @@ export class CadSvgRenderer {
           
           text = text.replace(/\\[fF][^;]+;/g, '').replace(/[{}]/g, '');
           
+          // Escape XML special characters to prevent SVG parsing errors
+          text = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+          
           let x = 0, y = 0;
           if (entity.position) {
             x = entity.position.x; y = -entity.position.y;
